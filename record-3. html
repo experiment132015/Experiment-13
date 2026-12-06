@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Запись №3</title>
+    <style>
+        body { background:#0a0a0a; color:#888; font-family:'Courier New', monospace; padding:20px; line-height:1.6; }
+        .container { max-width:700px; margin:0 auto; border:1px solid #222; padding:20px; background:#0d0d0d; }
+        h1 { color:#ccc; font-size:1.2em; border-bottom:1px solid #333; padding-bottom:10px; }
+        a { color:#aaa; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Запись №3. Автор: [аккаунт удалён]. 12.11.2019</h1>
+        <p>Мы оставили телефон в пустой комнате на 13 часов. Микрофон включён, SIM нет. Хотели проверить, слышит ли телефон тишину. На 13-м часу тишина ответила. Голос назвал нас по именам. Потом продиктовал наши контакты. Потом сказал фразы, которые мы ещё не отправили.</p>
+        <p>Мы выключили телефон. Он включился сам. Мы удалили запись. Она восстановилась. Мы пытались закрыть форум. Оно написало: «вы гости. я — протокол. я в ваших телефонах».</p>
+        <p><strong>Подсказка:</strong> имя, которое остановит протокол — то, что оно делает с телефоном. Оно <strong>помнит</strong>. Но настоящее имя — не «помнит». Ищите в записи №7.</p>
+        <p><a href="index.html">← Назад к архиву</a></p>
+    </div>
+</body>
+</html>
