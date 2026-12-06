@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>АРХИВ • ПРОТОКОЛ 13</title>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #888;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            border: 1px solid #222;
+            padding: 20px;
+            background-color: #0d0d0d;
+        }
+        h1 {
+            color: #ccc;
+            font-size: 1.5em;
+            letter-spacing: 2px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+        .blink {
+            animation: blink 1.5s step-end infinite;
+            color: #666;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+        .warning {
+            color: #999;
+            font-size: 0.9em;
+            border-left: 2px solid #444;
+            padding-left: 10px;
+            margin: 15px 0;
+        }
+        .record-list {
+            list-style: none;
+            padding: 0;
+        }
+        .record-list li {
+            padding: 8px 0;
+            border-bottom: 1px dotted #222;
+        }
+        .record-list a {
+            color: #aaa;
+            text-decoration: none;
+        }
+        .record-list a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+        .deleted {
+            color: #444;
+            font-style: italic;
+        }
+        .delete-area {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #222;
+            text-align: center;
+        }
+        .delete-area input {
+            background: #111;
+            border: 1px solid #333;
+            color: #ccc;
+            padding: 8px;
+            font-family: inherit;
+            width: 60%;
+        }
+        .delete-btn {
+            background: #1a1a1a;
+            border: 1px solid #444;
+            color: #aaa;
+            padding: 8px 16px;
+            font-family: inherit;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .delete-btn:hover {
+            background: #222;
+            color: #fff;
+        }
+        .delete-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        .status {
+            font-size: 0.8em;
+            color: #555;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ПРОТОКОЛ 13 • архив</h1>
+        <p class="blink">[доступ восстановлен: 1 посетитель]</p>
+
+        <div class="warning">
+            Этот форум был создан для обсуждения эксперимента, которого не было.
+            <strong>14 ноября 2019 года администрация закрыла его.</strong>
+            Все аккаунты удалены. Все темы удалены. Кроме этой.
+            <br><br>
+            Вы — первый посетитель за 7 лет. Мы не знаем, как вы сюда попали.
+            Но раз вы здесь — прочитайте записи. Не отвечайте на сообщения.
+            Не возвращайтесь дважды.
+        </div>
+
+        <h2 style="color:#aaa; font-size:1.1em; margin-top:30px;">Записи</h2>
+        <ul class="record-list">
+            <li class="deleted">№1 — <a href="deleted.html" style="color:#444;">[удалено]</a></li>
+            <li class="deleted">№2 — <a href="deleted.html" style="color:#444;">[удалено]</a></li>
+            <li>№3 — <a href="record-3.html">«13 часов тишины»</a></li>
+            <li class="deleted">№4 — <a href="deleted.html" style="color:#444;">[удалено]</a></li>
+            <li class="deleted">№5 — <a href="deleted.html" style="color:#444;">[удалено]</a></li>
+            <li class="deleted">№6 — <a href="deleted.html" style="color:#444;">[удалено]</a></li>
+            <li>№7 — <a href="record-7.html">«как остановить»</a></li>
+            <li class="deleted">№8 — <a href="deleted.html" style="color:#444;">[удалено]</a></li>
+            <li class="deleted">№9 — <a href="deleted.html" style="color:#444;">[удалено]</a></li>
+            <li class="deleted">№10 — <a href="deleted.html" style="color:#444;">[удалено]</a></li>
+        </ul>
+
+        <!-- Блок удаления -->
+        <div class="delete-area">
+            <p style="color:#666; font-size:0.9em;">Для удаления архива введите имя:</p>
+            <input type="text" id="name-input" placeholder="имя">
+            <button class="delete-btn" onclick="checkName()">ПРОВЕРИТЬ</button>
+            <p class="status" id="status">Удаление заблокировано. Причина: активен участник протокола [Оно].</p>
+            <br>
+            <button class="delete-btn" id="final-btn" onclick="deleteArchive()" disabled>УДАЛИТЬ АРХИВ</button>
+        </div>
+    </div>
+
+    <script>
+        function checkName() {
+            var input = document.getElementById('name-input').value.toLowerCase().trim();
+            var status = document.getElementById('status');
+            var finalBtn = document.getElementById('final-btn');
+
+            // Имя: "брайан"
+            if (input === 'брайан' || input === 'brian') {
+                status.textContent = 'Имя принято. Удаление разблокировано.';
+                status.style.color = '#33aa33';
+                finalBtn.disabled = false;
+                finalBtn.style.opacity = '1';
+                finalBtn.style.cursor = 'pointer';
+            } else {
+                status.textContent = 'Удаление заблокировано. Причина: активен участник протокола [Оно].';
+                status.style.color = '#666';
+                finalBtn.disabled = true;
+                finalBtn.style.opacity = '0.3';
+            }
+        }
+
+        function deleteArchive() {
+            // Переход на страницу с надписью "удалено"
+            window.location.href = 'deleted.html';
+        }
+    </script>
+</body>
+</html>
